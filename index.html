@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1018 婚禮照片人臉搜尋</title>
+  <title>1018 Wedding Photo Finder | 婚禮照片人臉搜尋</title>
   <style>
     :root {
       --bg: #f5f7f5;
@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
     }
@@ -30,7 +30,7 @@
     }
     .gate-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -38,8 +38,9 @@
       text-align: center;
       box-shadow: 0 8px 24px rgba(0,0,0,0.04);
     }
-    .gate-box h2 { margin: 0 0 8px; font-size: 1.35rem; }
-    .gate-box p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .gate-box h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .gate-box .en-title { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+    .gate-box p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
     .gate-box input {
       width: 100%;
       padding: 12px 14px;
@@ -59,12 +60,13 @@
       margin-bottom: 18px;
     }
     h1 { margin: 0; font-size: 1.65rem; }
-    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .en-sub { color: var(--accent); font-size: 1rem; font-weight: 600; margin-left: 8px; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
     .link-btn {
       text-decoration: none;
       background: var(--accent-soft);
       color: var(--accent);
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.9rem;
@@ -80,7 +82,7 @@
       align-items: center;
     }
     .search-card input[type="text"] {
-      flex: 1 1 240px;
+      flex: 1 1 260px;
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -97,7 +99,7 @@
       cursor: pointer;
     }
     .threshold { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; }
-    .status { margin: 16px 0 12px; color: var(--muted); font-size: 0.94rem; }
+    .status { margin: 16px 0 12px; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -143,49 +145,53 @@
   <div id="gate" class="gate">
     <div class="gate-box">
       <h2>婚禮照片查詢</h2>
-      <p>請輸入婚禮專屬查詢密碼（預設 1018）</p>
-      <input id="passInput" type="password" placeholder="輸入密碼" />
-      <button type="button" style="width:100%" onclick="unlock()">進入查詢</button>
-      <div id="gateErr" style="color:#b43b3b;font-size:0.86rem;margin-top:8px;"></div>
+      <div class="en-title">Wedding Photo Finder</div>
+      <p>請輸入婚禮專屬查詢密碼<br />Please enter the wedding access passcode.</p>
+      <input id="passInput" type="password" placeholder="Passcode / 查詢密碼" autocomplete="off" />
+      <button type="button" style="width:100%" onclick="unlock()">進入查詢 / Enter</button>
+      <div id="gateErr" style="color:#b43b3b;font-size:0.86rem;margin-top:10px;"></div>
     </div>
   </div>
 
   <div id="app" class="wrap">
     <header>
       <div>
-        <h1>婚禮照片人臉搜尋</h1>
-        <p class="sub">輸入名字（支援別名／英文名），找出婚禮中拍到你的照片</p>
+        <h1>婚禮照片人臉搜尋<span class="en-sub">Wedding Photo Search</span></h1>
+        <p class="sub">
+          輸入名字（支援別名／英文名），找出婚禮中拍到你的照片<br />
+          Type your name (aliases &amp; English names supported) to find photos featuring you.
+        </p>
       </div>
       <a class="link-btn" href="https://u.pcloud.link/publink/show?code=kZ9nwDJZ86JsOUFYGkjuOhLCaKs39mfvXmXfqymSuz7mMip5hptm" target="_blank" rel="noopener">
-        前往 pCloud 原圖相簿
+        pCloud 原圖相簿 / Originals
       </a>
     </header>
 
     <div class="search-card">
-      <input id="nameInput" type="text" list="nameList" placeholder="例如：曾馨瑩、莊睿茂、Milo" />
+      <input id="nameInput" type="text" list="nameList" placeholder="Enter a name / 輸入姓名（如：Sami, Milo, 曾馨瑩）" />
       <datalist id="nameList"></datalist>
-      <button type="button" onclick="searchPhotos()">搜尋照片</button>
+      <button type="button" onclick="searchPhotos()">搜尋 / Search</button>
       <div class="threshold">
-        <label for="thRange">門檻</label>
+        <label for="thRange">門檻 / Match</label>
         <input id="thRange" type="range" min="0.35" max="0.68" step="0.01" value="0.48" />
         <span id="thVal">0.48</span>
       </div>
     </div>
 
-    <div id="status" class="status">載入索引中...</div>
+    <div id="status" class="status">Loading index... / 載入索引中...</div>
     <div id="grid" class="grid"></div>
   </div>
 
   <div id="modal" class="modal" onclick="closeModal(event)">
-    <img id="modalImg" src="" alt="預覽" />
+    <img id="modalImg" src="" alt="Photo preview" />
     <div class="modal-actions">
-      <a id="downloadBtn" href="" download>下載此張照片</a>
-      <button type="button" onclick="closeModal()">關閉</button>
+      <a id="downloadBtn" href="" download>下載 / Download</a>
+      <button type="button" onclick="closeModal()">關閉 / Close</button>
     </div>
   </div>
 
   <script>
-    const PASSCODE = "1018"; // 上線前可改成你想給親友的密碼
+    const PASSCODE = "1018"; // 可依需要修改實際密碼，畫面不會顯示範例
     const PHOTO_DIR = "./web_photos/";
     let faces = [];
     let guests = {};
@@ -193,7 +199,7 @@
     function unlock() {
       const val = document.getElementById("passInput").value.trim();
       if (val !== PASSCODE) {
-        document.getElementById("gateErr").textContent = "密碼不正確，請再試一次。";
+        document.getElementById("gateErr").textContent = "Incorrect passcode. / 密碼不正確，請再試一次。";
         return;
       }
       document.getElementById("gate").style.display = "none";
@@ -219,9 +225,9 @@
           dl.appendChild(opt);
         });
         document.getElementById("status").textContent =
-          `已載入 ${fJson.summary?.total_photos || ""} 張照片、${names.length} 位已建檔賓客。請輸入名字搜尋。`;
+          `Loaded ${fJson.summary?.total_photos || ""} photos & ${names.length} guests. / 已載入 ${fJson.summary?.total_photos || ""} 張照片、${names.length} 位已建檔賓客。`;
       } catch (e) {
-        document.getElementById("status").textContent = "索引載入失敗：" + e.message;
+        document.getElementById("status").textContent = "Failed to load index / 索引載入失敗：" + e.message;
       }
     }
 
@@ -253,7 +259,7 @@
 
       const guest = matchGuest(q);
       if (!guest) {
-        status.textContent = `找不到「${q}」，請確認姓名或別名拼字。`;
+        status.textContent = `No match for "${q}". / 找不到「${q}」，請確認姓名或別名拼字。`;
         return;
       }
 
@@ -269,7 +275,7 @@
       }
 
       const list = Array.from(bestMap.values()).sort((a, b) => b.score - a.score);
-      status.textContent = `「${guest.name}」在門檻 ${th.toFixed(2)} 下找到 ${list.length} 張照片。`;
+      status.textContent = `Found ${list.length} photos for "${guest.name}" (threshold ${th.toFixed(2)}). / 「${guest.name}」在門檻 ${th.toFixed(2)} 下找到 ${list.length} 張照片。`;
 
       list.forEach(item => {
         const src = PHOTO_DIR + encodeURI(item.rel_path);
